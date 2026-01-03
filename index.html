@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body style="background: #e5ddd5; font-family: sans-serif; text-align: center;">
+    <h2>Umumiy Chat</h2>
+    <input id="ism" placeholder="Ismingizni yozing">
+    <button onclick="kirish()">Kirish</button>
+    <div id="ekran"
+        style="background: white; height: 300px; margin: 20px; overflow-y: scroll; border-radius: 10px; padding: 10px;">
+    </div>
+    <input id="gap" placeholder="Xabar yozing...">
+    <button onclick="yuborish()">Yuborish</button>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script>
+        const socket = io('http://localhost:3000');
+        function kirish() { socket.emit('join', document.getElementById('ism').value); }
+        function yuborish() { socket.emit('yozish', document.getElementById('gap').value); }
+        socket.on('xabar', (d) => {
+            document.getElementById('ekran').innerHTML += `<p><b>${d.kimdan}:</b> ${d.matn}</p>`;
+        });
+    </script>
+</body>
+
+</html>
